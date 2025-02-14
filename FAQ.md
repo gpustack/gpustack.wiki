@@ -861,6 +861,8 @@ sudo launchctl load /Library/LaunchDaemons/ai.gpustack.plist
 
 **Windows**
 
+Run PowerShell as administrator (**avoid** using PowerShell ISE).
+
 Stop GPUStack:
 
 ```powershell
