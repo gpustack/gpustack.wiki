@@ -655,7 +655,7 @@ When deploying GGUF models from Local Path, the path must point to the absolute 
 
 When deploying Safetensors models from Local Path, the path must point to the absolute path of the model directory which contain `*.safetensors`, `config.json`, and other files. If using container installation, the model files must be mounted into the container, and the path should point to the container’s path, not the host’s path.
 
-### How can I resolve the error *.so: cannot open shared object file: No such file or directory?
+#### How can I resolve the error *.so: cannot open shared object file: No such file or directory?
 
 If the error occurs during model startup indicating that any `.so` file cannot be opened, for example:
 
@@ -796,7 +796,7 @@ The vLLM backend (Safetensors models) enables normalization through the followin
 
 ### How can I using the image generation models?
 
-### How can I set the parameters for the image generation model?
+#### How can I set the parameters for the image generation model?
 
 Please refer to: **https://docs.gpustack.ai/latest/tutorials/recommended-parameters-for-image-generation-models/**
 
