@@ -784,14 +784,14 @@ Use the OpenAI-compatible API provided by GPUStack through its URL with the `/v1
 
 ## Integration
 
-### Integration with Dify
+### How can I add models to Dify?
 
 ![faq-dify-integration-add-model](https://github.com/user-attachments/assets/2998d72c-fb9f-4e19-90f3-74108d74ffc0)
 
 ![faq-dify-integration-system-model-settings](https://github.com/user-attachments/assets/a5058c12-e30f-479f-b46a-0da7a5916e1b)
 
 
-### Integration with RAGFlow
+### How can I add models to RAGFlow?
 
 <img width="1016" alt="faq-ragflow-integration-add-model" src="https://github.com/user-attachments/assets/26289e81-8edf-49b8-bf65-1a635342abe5" />
 
