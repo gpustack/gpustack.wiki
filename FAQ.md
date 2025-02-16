@@ -354,7 +354,7 @@ ps -ef | grep llama-box
 
 ## Troubleshooting
 
-### How can I view the logs?
+### View Logs
 
 #### How can I view the GPUStack logs?
 
