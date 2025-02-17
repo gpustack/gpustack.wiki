@@ -608,7 +608,7 @@ Configure the `hf-mirror.com` mirror:
 
 **Script Installation**
 
-- Linux & macOS
+- Linux
 
 Create or edit `/etc/default/gpustack` on **all nodes** , add the `HF_ENDPOINT` environment variable to use `https://hf-mirror.com` as the Hugging Face mirror:
 
