@@ -660,7 +660,7 @@ When deploying Safetensors models from Local Path, the path must point to the ab
 If the error occurs during model startup indicating that any `.so` file cannot be opened, for example:
 
 ```bash
-llama-box: error while loading shared libraries: libascend_dump.so: cannot open shared object file: No such file or directory
+llama-box: error while loading shared libraries: libcudart.so.12: cannot open shared object file: No such file or directory
 ```
 
 The cause is that GPUStack doesn’t recognize the `LD_LIBRARY_PATH` environment variable, which may be due to a missing environment variable or unconfigured toolkits (such as CUDA, CANN, etc.) during GPUStack installation.
