@@ -780,7 +780,7 @@ When deploying Safetensors models from Local Path, the path must point to the ab
 
 #### What should I do if the model is stuck in `Scheduled` state?
 
-Try restarting the worker service where the model is scheduled. Refer to [this link](https://github.com/gpustack/gpustack/wiki/FAQ#how-can-i-manage-the-gpustack-service). If the issue persists, check the worker logs [here](https://github.com/gpustack/gpustack/wiki/FAQ#how-can-i-view-the-gpustack-logs) to analyze the cause.
+Try [restarting the worker service](https://github.com/gpustack/gpustack/wiki/FAQ#how-can-i-manage-the-gpustack-service) where the model is scheduled. If the issue persists, check the worker logs [here](https://github.com/gpustack/gpustack/wiki/FAQ#how-can-i-view-the-gpustack-logs) to analyze the cause.
 
 #### How can I resolve the error *.so: cannot open shared object file: No such file or directory?
 
