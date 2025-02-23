@@ -864,6 +864,12 @@ Save and restart GPUStack:
 systemctl restart gpustack
 ```
 
+#### Why did I see a `status 503` error in the model startup log?
+
+This is a normal startup check. If the model has not yet started, the probe will continue to show `status 503` until the startup is complete. We will optimize the description of this probe information in a future version.
+
+If there are other errors besides `status 503`, you should troubleshoot to identify the issue and resolve the error.
+
 #### Why did it fail to load the model when using the local path?
 
 When deploying a model using Local Path and encountering a `failed to load model` error, you need to check whether the model files exist on the node that the model instance is scheduled to, and if the absolute path is correct.
