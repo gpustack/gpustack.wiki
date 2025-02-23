@@ -943,6 +943,11 @@ Use the OpenAI-compatible API provided by GPUStack through its URL with the `/v1
 
 ### How can I add models to Dify?
 
+**Note**
+If you encounter a `http 404` error, please check the following:
+- The name must match the model name deployed on GPUStack.
+- The URL should not include the path and cannot be `localhost`, as `localhost` is limited to the container’s internal network. Ensure the URL is accessible from within the Dify container. You can test this by using `curl`.
+
 ![faq-dify-integration-add-model](https://github.com/user-attachments/assets/2998d72c-fb9f-4e19-90f3-74108d74ffc0)
 
 ![faq-dify-integration-system-model-settings](https://github.com/user-attachments/assets/a5058c12-e30f-479f-b46a-0da7a5916e1b)
