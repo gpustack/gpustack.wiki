@@ -74,6 +74,34 @@ Both the vLLM backend and the llama-box backend support Function Calling / Tool 
 
 Please refer to: **https://docs.gpustack.ai/latest/installation/installation-requirements/**
 
+### How can I resolve the error: `0.0.0.0:40xxx: bind: address already in use` when running GPUStack container?
+
+Using the host network instead of exposing ports:
+
+```
+docker run -d --name gpustack \
+    --restart=unless-stopped \
+    --gpus all \
+    --network=host \
+    --ipc=host \
+    -v gpustack-data:/var/lib/gpustack \
+    gpustack/gpustack
+```
+
+If port 80 is occupied, change the default port using the `--port` parameter:
+
+```
+docker run -d --name gpustack \
+    --restart=unless-stopped \
+    --gpus all \
+    --network=host \
+    --ipc=host \
+    -v gpustack-data:/var/lib/gpustack \
+    gpustack/gpustack \
+    --port 9090
+```
+
+
 ### How can I change the default GPUStack port?
 
 By default, the GPUStack server uses port 80. You can change it using the following method:
@@ -352,7 +380,102 @@ ps -ef | grep llama-box
 ps -ef | grep llama-box
 ```
 
-## Troubleshooting
+#### How can I change the registered worker name after hostname changed?
+
+- Linux & macOS
+
+```bash
+sudo vim /var/lib/gpustack/worker_name
+```
+
+- Windows
+
+Run PowerShell as administrator:
+
+```powershell
+Set-Content -Path "$env:APPDATA\gpustack\worker_name" -Value "New-Hostname"
+```
+
+#### How can I pin the registered worker name?
+
+**Script Installation**
+
+- Linux
+
+```bash
+sudo vim /etc/systemd/system/gpustack.service
+```
+
+Add the `--worker-name` parameter:
+
+```bash
+ExecStart=/root/.local/bin/gpustack start --worker-name New-Name
+```
+
+Save and restart GPUStack:
+
+```bash
+sudo systemctl daemon-reload && sudo systemctl restart gpustack
+```
+
+- macOS
+
+```bash
+sudo launchctl unload /Library/LaunchDaemons/ai.gpustack.plist
+sudo vim /Library/LaunchDaemons/ai.gpustack.plist
+```
+
+```bash
+  <array>
+    <string>/Users/gpustack/.local/bin/gpustack</string>
+    <string>start</string>
+    <string>--worker-name</string>
+    <string>New-Name</string>
+  </array>
+```
+
+Save and start GPUStack:
+
+```bash
+sudo launchctl load /Library/LaunchDaemons/ai.gpustack.plist
+```
+
+- Windows
+
+```powershell
+nssm edit GPUStack
+```
+
+```
+gpustack start --worker-name New-Name
+```
+
+Save and restart GPUStack:
+
+```powershell
+Restart-Service -Name "GPUStack"
+```
+
+**Docker Installation**
+
+Add the `--worker-name` parameter at the end of the `docker run` command, as shown below:
+
+```bash
+docker run -d --name gpustack \
+    --restart=unless-stopped \
+    --gpus all \
+    --network=host \
+    --ipc=host \
+    -v gpustack-data:/var/lib/gpustack \
+    gpustack/gpustack \
+    --worker-name New-Name
+```
+
+**pip Installation**
+
+```bash
+gpustack start --worker-name New-Name
+```
 
 ### View Logs
 
