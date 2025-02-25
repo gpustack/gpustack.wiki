@@ -202,22 +202,86 @@ gpustack start --port 9090
 
 ### Where are models stored?
 
-**Script & pip Installation**
+**Script Installation**
 
-- Linux & macOS
+- Linux
 
-The default path is as follows, and you can set it to a custom path using the `--data-dir` parameter when running GPUStack:
+The default path is as follows:
 
 ```bash
 /var/lib/gpustack
 ```
 
+You can set it to a custom path using the `--data-dir` parameter when running GPUStack:
+
+```bash
+sudo vim /etc/systemd/system/gpustack.service
+```
+
+Add the `--data-dir` parameter:
+
+```bash
+ExecStart=/root/.local/bin/gpustack start --data-dir /data/gpustack-data
+```
+
+Save and restart GPUStack:
+
+```bash
+sudo systemctl daemon-reload && sudo systemctl restart gpustack
+```
+
+- macOS
+
+The default path is as follows:
+
+```bash
+/var/lib/gpustack
+```
+
+You can set it to a custom path using the `--data-dir` parameter when running GPUStack:
+
+```bash
+sudo launchctl unload /Library/LaunchDaemons/ai.gpustack.plist
+sudo vim /Library/LaunchDaemons/ai.gpustack.plist
+```
+
+```bash
+  <array>
+    <string>/Users/gpustack/.local/bin/gpustack</string>
+    <string>start</string>
+    <string>--data-dir</string>
+    <string>/Users/gpustack/data/gpustack-data</string>
+  </array>
+```
+
+Save and start GPUStack:
+
+```bash
+sudo launchctl load /Library/LaunchDaemons/ai.gpustack.plist
+```
+
 - Windows
 
-The default path is as follows, and you can set it to a custom path using the `--data-dir` parameter when running GPUStack:
+The default path is as follows:
 
 ```powershell
 "$env:APPDATA\gpustack"
+```
+
+you can set it to a custom path using the `--data-dir` parameter when running GPUStack:
+
+```powershell
+nssm edit GPUStack
+```
+
+```
+gpustack start --data-dir D:\gpustack-data
+```
+
+Save and restart GPUStack:
+
+```powershell
+Restart-Service -Name "GPUStack"
 ```
 
 **Docker Installation**
@@ -245,6 +309,12 @@ docker run -d --name gpustack \
     --ipc=host \
     -v /data/gpustack:/var/lib/gpustack  \
     gpustack/gpustack
+```
+
+**pip Installation**
+
+```bash
+gpustack start --data-dir /data/gpustack-data
 ```
 
 ### How can I install GPUStack in K8s?
