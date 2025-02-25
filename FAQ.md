@@ -268,7 +268,7 @@ The default path is as follows:
 "$env:APPDATA\gpustack"
 ```
 
-you can set it to a custom path using the `--data-dir` parameter when running GPUStack:
+You can set it to a custom path using the `--data-dir` parameter when running GPUStack:
 
 ```powershell
 nssm edit GPUStack
