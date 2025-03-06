@@ -329,6 +329,10 @@ This example is based on NVIDIA CUDA. You need to configure `NVIDIA Container Ru
 
 Please refer to: **https://docs.gpustack.ai/latest/cli-reference/start/**
 
+### What should I do if the worker is stuck in `Unreachable` state?
+
+Try accessing the URL shown in the error from the server. If the server is running in container, you need to enter the server container to execute the command.
+
 ## Upgrade
 
 ### How can I upgrade GPUStack?
