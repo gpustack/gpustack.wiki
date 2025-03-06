@@ -311,6 +311,10 @@ docker run -d --name gpustack \
     gpustack/gpustack
 ```
 
+### Why doesn’t deleting a model free up disk space?
+
+This is to avoid re-downloading the model when redeploying. You need to clean it up manually.
+
 **pip Installation**
 
 ```bash
