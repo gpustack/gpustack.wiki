@@ -333,6 +333,11 @@ Please refer to: **https://docs.gpustack.ai/latest/cli-reference/start/**
 
 Try accessing the URL shown in the error from the server. If the server is running in container, you need to enter the server container to execute the command.
 
+### What should I do if the worker is stuck in `NotReady` state?
+
+Check the GPUStack logs on the corresponding worker **https://github.com/gpustack/gpustack/wiki/FAQ#how-can-i-view-the-gpustack-logs**. If there are no abnormalities in the logs, verify that the time zones and system clocks are consistent across all nodes.
+
+
 ## Upgrade
 
 ### How can I upgrade GPUStack?
