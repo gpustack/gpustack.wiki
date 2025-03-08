@@ -879,7 +879,7 @@ llama-box uses the [gguf-parser](https://github.com/gpustack/gguf-parser-go) to 
 
 The context size for the model also affects the required GPU memory. You can adjust the `--ctx-size` parameter to set a smaller context. In GPUStack, if this parameter is not set, its default value is `8192`. If it is specified in the backend parameters, the actual setting will take effect.
 
-You can adjust it to a smaller context as needed, for example, `--ctx-size=2048`. However, keep in mind that the max tokens for each inference request is influenced by both the `--ctx-size` and `--parallel` parameters:
+You can adjust it to a smaller context in `Edit Model` → `Advanced` → `Backend Parameters` as needed, for example, `--ctx-size=2048`. However, keep in mind that the max tokens for each inference request is influenced by both the `--ctx-size` and `--parallel` parameters:
 `max tokens = context size / parallel`
 
 The default value of `--parallel` is `4`, so in this case, the max tokens would be `512`. If the token count exceeds the max tokens, the inference output will be truncated.
@@ -888,6 +888,21 @@ On the other hand, the `--parallel` parameter represents the number of parallel 
 
 Therefore, it is important to appropriately set the `--ctx-size` and `--parallel` parameters, ensuring that the max tokens for a single request is within the limits and that the available GPU memory can support the specified context size.
 
+If you need to align with Ollama’s default configuration, you can refer to the following examples:
+
+For base models, such as `Qwen 2.5` or `LLaMA 3.3`, set the following parameters in `Edit Model` → `Advanced` → `Backend Parameters`:
+
+```
+--ctx-size=2048  
+--parallel=1
+```
+
+For reasoning models, such as `DeepSeek-R1` or `QwQ`, set the following parameters in `Edit Model` → `Advanced` → `Backend Parameters`:
+
+```
+--ctx-size=8192  
+--parallel=1  
+```
 
 - vLLM
 
