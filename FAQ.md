@@ -337,6 +337,10 @@ Please refer to: **https://docs.gpustack.ai/latest/cli-reference/start/**
 
 Try accessing the URL shown in the error from the server. If the server is running in container, you need to enter the server container to execute the command.
 
+```
+curl http://10.10.10.1:10150/healthz
+```
+
 ### What should I do if the worker is stuck in `NotReady` state?
 
 Check the GPUStack logs on the corresponding worker **https://github.com/gpustack/gpustack/wiki/FAQ#how-can-i-view-the-gpustack-logs**. If there are no abnormalities in the logs, verify that the time zones and system clocks are consistent across all nodes.
@@ -861,9 +865,71 @@ When deploying GGUF models from Local Path, the path must point to the absolute 
 
 When deploying Safetensors models from Local Path, the path must point to the absolute path of the model directory which contain `*.safetensors`, `config.json`, and other files. If using container installation, the model files must be mounted into the container, and the path should point to the container’s path, not the host’s path.
 
+#### What should I do if the model is stuck in `Pending` state?
+
+`Pending` means that there are currently no workers meeting the model’s requirements, move the mouse over the `Pending` status to view the reason.
+
+First, check the `Resources`-`Workers` section to ensure that the worker status is Ready.
+
+Then, for different backends:
+
+- llama-box
+
+llama-box uses the [gguf-parser](https://github.com/gpustack/gguf-parser-go) to calculate the model’s memory requirements. You need to ensure that the allocatable GPU memory is greater than the calculated memory requirements of the model. Note that even if other models are in an `Error` or `Downloading` state, their GPU memory has already been allocated.
+
+The context size for the model also affects the required GPU memory. You can adjust the `--ctx-size` parameter to set a smaller context. In GPUStack, if this parameter is not set, its default value is `8192`. If it is specified in the backend parameters, the actual setting will take effect.
+
+You can adjust it to a smaller context as needed, for example, `--ctx-size=2048`. However, keep in mind that the max tokens for each inference request is influenced by both the `--ctx-size` and `--parallel` parameters:
+`max tokens = context size / parallel`
+
+The default value of `--parallel` is `4`, so in this case, the max tokens would be `512`. If the token count exceeds the max tokens, the inference output will be truncated.
+
+On the other hand, the `--parallel` parameter represents the number of parallel sequences to decode, which can roughly be considered as a setting for the model’s concurrent request handling.
+
+Therefore, it is important to appropriately set the `--ctx-size` and `--parallel` parameters, ensuring that the max tokens for a single request is within the limits and that the available GPU memory can support the specified context size.
+
+
+- vLLM
+
+vLLM requires that all GPUs have more than 90% of their memory available by default (controlled by the `--gpu-memory-utilization` parameter). Ensure that there is enough allocatable GPU memory exceeding 90%. Note that even if other models are in an `Error` or `Downloading` state, their GPU memory has already been allocated.
+
+If all GPUs have more than 90% available memory but still show `Pending`, it indicates insufficient memory. For `safetensors` models in BF16 format, the required GPU memory (GB) can be estimated as:
+GPU Memory (GB) = Number of Parameters (B) * 2 * 1.2
+
+If the allocatable GPU memory is less than 90%, but you are sure the model can run with a lower allocation, you can adjust the `--gpu-memory-utilization` parameter. For example, add `--gpu-memory-utilization=0.5` in `Edit Model` → `Advanced` → `Backend Parameters` to allocate 50% of the GPU memory.
+
+**Note**: If the model encounters an error after running and the logs show `CUDA: out of memory`, it means the allocated GPU memory is insufficient. You will need to further adjust `--gpu-memory-utilization`, add more resources, or deploy a smaller model.
+
+The context size for the model also affects the required GPU memory. You can adjust the `--max-model-len` parameter to set a smaller context. In GPUStack, if this parameter is not set, its default value is 8192. If it is specified in the backend parameters, the actual setting will take effect.
+
+You can adjust it to a smaller context as needed, for example, `--max-model-len=2048`. However, keep in mind that the max tokens for each inference request cannot exceed the value of `--max-model-len`. Therefore, setting a very small context may cause inference truncation.
+
+The `--enforce-eager` parameter also helps reduce GPU memory usage. However, this parameter in vLLM forces the model to execute in eager execution mode, meaning that operations are executed immediately as they are called, rather than being deferred for optimization in graph-based execution (like in lazy execution). This can make the execution slower but easier to debug. However, it can also reduce performance due to the lack of optimizations provided by graph execution.
+
+
 #### What should I do if the model is stuck in `Scheduled` state?
 
 Try [restarting the worker service](https://github.com/gpustack/gpustack/wiki/FAQ#how-can-i-manage-the-gpustack-service) where the model is scheduled. If the issue persists, check the worker logs [here](https://github.com/gpustack/gpustack/wiki/FAQ#how-can-i-view-the-gpustack-logs) to analyze the cause.
+
+
+#### What should I do if the model is stuck in `Error` state?
+
+Move the mouse over the `Error` status to view the reason.
+
+For different backends:
+
+##### vox-box
+
+###### vox_box is not installed
+
+This error indicates that the audio-related packages were not installed when installing GPUStack.
+
+If you installed GPUStack manually via pip, make sure to use:
+- `pip install gpustack[audio]` or
+- `pip install gpustack[all]`
+
+instead of just `pip install gpustack`.
+
 
 #### How can I resolve the error *.so: cannot open shared object file: No such file or directory?
 
