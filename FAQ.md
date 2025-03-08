@@ -875,7 +875,7 @@ Then, for different backends:
 
 - llama-box
 
-llama-box uses the [gguf-parser](https://github.com/gpustack/gguf-parser-go) to calculate the model’s memory requirements. You need to ensure that the allocatable GPU memory is greater than the calculated memory requirements of the model. Note that even if other models are in an `Error` or `Downloading` state, their GPU memory has already been allocated.
+llama-box uses the [GGUF Parser](https://github.com/gpustack/gguf-parser-go) to calculate the model’s memory requirements. You need to ensure that the allocatable memory is greater than the calculated memory requirements of the model. Note that even if other models are in an `Error` or `Downloading` state, the GPU memory has already been allocated. If you are unsure how much GPU memory the model requires, you can use the [GGUF Parser](https://github.com/gpustack/gguf-parser-go) to calculate it.
 
 The context size for the model also affects the required GPU memory. You can adjust the `--ctx-size` parameter to set a smaller context. In GPUStack, if this parameter is not set, its default value is `8192`. If it is specified in the backend parameters, the actual setting will take effect.
 
@@ -888,9 +888,9 @@ On the other hand, the `--parallel` parameter represents the number of parallel 
 
 Therefore, it is important to appropriately set the `--ctx-size` and `--parallel` parameters, ensuring that the max tokens for a single request is within the limits and that the available GPU memory can support the specified context size.
 
-If you need to align with Ollama’s default configuration, you can refer to the following examples:
+If you need to align with Ollama’s configuration, you can refer to the following examples:
 
-For base models, such as `Qwen 2.5` or `LLaMA 3.3`, set the following parameters in `Edit Model` → `Advanced` → `Backend Parameters`:
+For base models, such as `Qwen 2.5` or `Llama 3.3`, set the following parameters in `Edit Model` → `Advanced` → `Backend Parameters`:
 
 ```
 --ctx-size=2048  
@@ -906,7 +906,7 @@ For reasoning models, such as `DeepSeek-R1` or `QwQ`, set the following paramete
 
 - vLLM
 
-vLLM requires that all GPUs have more than 90% of their memory available by default (controlled by the `--gpu-memory-utilization` parameter). Ensure that there is enough allocatable GPU memory exceeding 90%. Note that even if other models are in an `Error` or `Downloading` state, their GPU memory has already been allocated.
+vLLM requires that all GPUs have more than 90% of their memory available by default (controlled by the `--gpu-memory-utilization` parameter). Ensure that there is enough allocatable GPU memory exceeding 90%. Note that even if other models are in an `Error` or `Downloading` state, the GPU memory has already been allocated.
 
 If all GPUs have more than 90% available memory but still show `Pending`, it indicates insufficient memory. For `safetensors` models in BF16 format, the required GPU memory (GB) can be estimated as:
 GPU Memory (GB) = Number of Parameters (B) * 2 * 1.2
