@@ -311,10 +311,6 @@ docker run -d --name gpustack \
     gpustack/gpustack
 ```
 
-### Why doesn’t deleting a model free up disk space?
-
-This is to avoid re-downloading the model when redeploying. You need to clean it up manually.
-
 **pip Installation**
 
 ```bash
@@ -332,18 +328,6 @@ This example is based on NVIDIA CUDA. You need to configure `NVIDIA Container Ru
 ### What parameters can I set when starting GPUStack?
 
 Please refer to: **https://docs.gpustack.ai/latest/cli-reference/start/**
-
-### What should I do if the worker is stuck in `Unreachable` state?
-
-Try accessing the URL shown in the error from the server. If the server is running in container, you need to enter the server container to execute the command.
-
-```
-curl http://10.10.10.1:10150/healthz
-```
-
-### What should I do if the worker is stuck in `NotReady` state?
-
-Check the GPUStack logs on the corresponding worker **https://github.com/gpustack/gpustack/wiki/FAQ#how-can-i-view-the-gpustack-logs**. If there are no abnormalities in the logs, verify that the time zones and system clocks are consistent across all nodes.
 
 
 ## Upgrade
@@ -761,6 +745,19 @@ Save and restart GPUStack:
 systemctl restart gpustack
 ```
 
+### What should I do if the worker is stuck in `Unreachable` state?
+
+Try accessing the URL shown in the error from the server. If the server is running in container, you need to enter the server container to execute the command.
+
+```
+curl http://10.10.10.1:10150/healthz
+```
+
+### What should I do if the worker is stuck in `NotReady` state?
+
+Check the GPUStack logs on the corresponding worker **https://github.com/gpustack/gpustack/wiki/FAQ#how-can-i-view-the-gpustack-logs**. If there are no abnormalities in the logs, verify that the time zones and system clocks are consistent across all nodes.
+
+
 ### Detect GPUs
 
 #### Why did it fail to detect the Ascend NPU?
@@ -1047,6 +1044,15 @@ For GGUF models, you need to specify the absolute path to the `.gguf` file. For 
 If using Docker installation, the model files must be mounted into the container. Make sure the path you provide is the one inside the container, not the host path.
 
 <img width="588" alt="faq-deploy-from-local-path" src="https://github.com/user-attachments/assets/1bc2f695-59aa-4cbd-abdf-73e77a296f6e" />
+
+### Why doesn’t deleting a model free up disk space?
+
+This is to avoid re-downloading the model when redeploying. You need to clean it up manually.
+
+
+### Why does each GPU have a llama-box process by default?
+
+This process is the RPC server used for llama-box’s distributed inference. If you are sure that you do not need distributed inference with llama-box, you can disable the RPC server service by adding the `--disable-rpc-servers` parameter when running GPUStack.
 
 
 ### Backend Parameters
