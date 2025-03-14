@@ -154,8 +154,10 @@ sudo launchctl load /Library/LaunchDaemons/ai.gpustack.plist
 nssm edit GPUStack
 ```
 
+Add parameters after `start`:
+
 ```
-gpustack start --port 9090
+start --port 9090
 ```
 
 Save and restart GPUStack:
