@@ -30,7 +30,7 @@ Please refer to: **https://docs.gpustack.ai/latest/tutorials/running-inference-w
 
 Currently, Ascend 910B series (910B1 to 910B4) and 310P are supported. Ascend 910 series (910A, 910B, etc.), 310, and 310B are not supported.
 
-When deploying models, choose the llama-box backend (GGUF model), which only supports `FP16`, `Q8_0`, and `Q4_0` models, and it's recommended to deploy `FP16` models. The vLLM backend currently does not support Ascend NPU. Please follow the merge status of this PR: **https://github.com/vllm-project/vllm/pull/8054**.
+When deploying models, choose the llama-box backend (GGUF model), which only supports `FP16`, `Q8_0`, and `Q4_0` models, and it's recommended to deploy `FP16` models. The vLLM backend currently does not support Ascend NPU. Please follow the release status of vllm-ascend repo: **https://github.com/vllm-project/vllm-ascend**.
 
 ### NPU Driver and CANN Requirements
 
