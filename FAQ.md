@@ -781,6 +781,8 @@ docker exec -it $GPUSTACK_CONTAINER_ID bash
 npu-smi info
 ```
 
+If execution fails, ensure the Ascend Docker Runtime is configured.
+
 When the following error occurs, it indicates that other containers are also mounting the NPU device, and sharing is not supported:
 
 ```
