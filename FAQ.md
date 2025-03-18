@@ -1123,9 +1123,9 @@ Use the OpenAI-compatible API provided by GPUStack through its URL with the `/v1
 
 **Note**
 
-If you encounter a `http 404` error, please check the following:
 - The name must match the model name deployed on GPUStack.
 - The URL should not include the path and cannot be `localhost`, as `localhost` is limited to the container’s internal network. Ensure the URL is accessible from within the Dify container. You can test this by using `curl`.
+- The API key is required.
 
 ![faq-dify-integration-add-model](https://github.com/user-attachments/assets/2998d72c-fb9f-4e19-90f3-74108d74ffc0)
 
@@ -1133,6 +1133,12 @@ If you encounter a `http 404` error, please check the following:
 
 
 ### How can I add models to RAGFlow?
+
+**Note**
+
+- The name must match the model name deployed on GPUStack.
+- The URL should not include the path and cannot be `localhost`, as `localhost` is limited to the container’s internal network. Ensure the URL is accessible from within the Dify container. You can test this by using `curl`.
+- The API key is required.
 
 <img width="1016" alt="faq-ragflow-integration-add-model" src="https://github.com/user-attachments/assets/26289e81-8edf-49b8-bf65-1a635342abe5" />
 
