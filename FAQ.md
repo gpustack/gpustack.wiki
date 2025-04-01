@@ -129,7 +129,7 @@ sudo systemctl daemon-reload && sudo systemctl restart gpustack
 - macOS
 
 ```bash
-sudo launchctl unload /Library/LaunchDaemons/ai.gpustack.plist
+sudo launchctl bootout system /Library/LaunchDaemons/ai.gpustack.plist
 sudo vim /Library/LaunchDaemons/ai.gpustack.plist
 ```
 
@@ -145,7 +145,7 @@ sudo vim /Library/LaunchDaemons/ai.gpustack.plist
 Save and start GPUStack:
 
 ```bash
-sudo launchctl load /Library/LaunchDaemons/ai.gpustack.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/ai.gpustack.plist
 ```
 
 - Windows
@@ -243,7 +243,7 @@ The default path is as follows:
 You can set it to a custom path using the `--data-dir` parameter when running GPUStack:
 
 ```bash
-sudo launchctl unload /Library/LaunchDaemons/ai.gpustack.plist
+sudo launchctl bootout system /Library/LaunchDaemons/ai.gpustack.plist
 sudo vim /Library/LaunchDaemons/ai.gpustack.plist
 ```
 
@@ -259,7 +259,7 @@ sudo vim /Library/LaunchDaemons/ai.gpustack.plist
 Save and start GPUStack:
 
 ```bash
-sudo launchctl load /Library/LaunchDaemons/ai.gpustack.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/ai.gpustack.plist
 ```
 
 - Windows
@@ -494,7 +494,7 @@ sudo systemctl daemon-reload && sudo systemctl restart gpustack
 - macOS
 
 ```bash
-sudo launchctl unload /Library/LaunchDaemons/ai.gpustack.plist
+sudo launchctl bootout system /Library/LaunchDaemons/ai.gpustack.plist
 sudo vim /Library/LaunchDaemons/ai.gpustack.plist
 ```
 
@@ -510,7 +510,7 @@ sudo vim /Library/LaunchDaemons/ai.gpustack.plist
 Save and start GPUStack:
 
 ```bash
-sudo launchctl load /Library/LaunchDaemons/ai.gpustack.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/ai.gpustack.plist
 ```
 
 - Windows
@@ -611,7 +611,7 @@ sudo systemctl daemon-reload && sudo systemctl restart gpustack
 - macOS
 
 ```bash
-sudo launchctl unload /Library/LaunchDaemons/ai.gpustack.plist
+sudo launchctl bootout system /Library/LaunchDaemons/ai.gpustack.plist
 sudo vim /Library/LaunchDaemons/ai.gpustack.plist
 ```
 
@@ -624,7 +624,7 @@ sudo vim /Library/LaunchDaemons/ai.gpustack.plist
 ```
 
 ```bash
-sudo launchctl load /Library/LaunchDaemons/ai.gpustack.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/ai.gpustack.plist
 ```
 
 - Windows
@@ -1196,20 +1196,20 @@ sudo systemctl restart gpustack
 Stop GPUStack:
 
 ```bash
-sudo launchctl unload /Library/LaunchDaemons/ai.gpustack.plist
+sudo launchctl bootout system /Library/LaunchDaemons/ai.gpustack.plist
 ```
 
 Start GPUStack:
 
 ```bash
-sudo launchctl load /Library/LaunchDaemons/ai.gpustack.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/ai.gpustack.plist
 ```
 
 Restart GPUStack:
 
 ```bash
-sudo launchctl unload /Library/LaunchDaemons/ai.gpustack.plist
-sudo launchctl load /Library/LaunchDaemons/ai.gpustack.plist
+sudo launchctl bootout system /Library/LaunchDaemons/ai.gpustack.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/ai.gpustack.plist
 ```
 
 - Windows
