@@ -1089,6 +1089,12 @@ If editing, save the change and then recreate the model instance to take effect.
 
 ## Using Models
 
+### How can I using the vision language models?
+
+#### How can I resolve the error At most 1 image(s) may be provided in one request?
+
+This is a limitation of vLLM. You can adjust the `--limit-mm-per-prompt` parameter in `Edit Model` → `Advanced` → `Backend Parameters` as needed. For example, `--limit-mm-per-prompt=image=4` means that it supports up to 4 images per inference request, see the details [here](https://docs.vllm.ai/en/latest/serving/openai_compatible_server.html#vllm-serve).
+
 ### How can I using the embedding models?
 
 #### How can I set the normalization?
