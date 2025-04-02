@@ -576,9 +576,9 @@ ps -ef | grep llama-box
 
 
 
-### View Logs
+## View Logs
 
-#### How can I view the GPUStack logs?
+### How can I view the GPUStack logs?
 
 The GPUStack logs provide information on the startup status, calculated model resource requirements, and more. The methods for viewing the GPUStack logs are as follows:
 
@@ -606,7 +606,7 @@ docker logs $GPUSTACK_CONTAINER_ID
 
 View the output of `gpustack start`.
 
-#### How can I enable debug mode in GPUStack?
+### How can I enable debug mode in GPUStack?
 
 GPUStack server can enable debug mode in the following way:
 
@@ -690,7 +690,7 @@ docker run -d --name gpustack \
 gpustack start --debug
 ```
 
-#### How can I view the RPC server logs?
+### How can I view the RPC server logs?
 
 RPC Server is used for distributed inference of GGUF models. If the model starts abnormally or if there are issues with distributed inference, you can check the RPC Server logs on the corresponding node:
 
@@ -738,7 +738,7 @@ Each GPU corresponds to an RPC Server. For other GPU indices, modify it to the a
 docker exec -it $GPUSTACK_CONTAINER_ID tail -200f /var/lib/gpustack/log/rpc_server/gpu-n.log
 ```
 
-#### How can I view the model logs?
+### How can I view the model logs?
 
 Click the `View Logs` button in the model instance operations:
 
@@ -746,7 +746,7 @@ Click the `View Logs` button in the model instance operations:
 
 The model instance logs are stored in the `/var/lib/gpustack/log/serve/` directory of the corresponding worker node or worker container, with the log file named `id.log`, where id is the model instance ID. If the `--data-dir` or `--log-dir` parameter is set, the logs will be stored in the actual path specified by the parameter.
 
-#### How can I enable the backend debug mode?
+### How can I enable the backend debug mode?
 
 **llama-box backend (GGUF models)**
 
