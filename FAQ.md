@@ -773,7 +773,7 @@ Save and restart GPUStack:
 systemctl restart gpustack
 ```
 
-### What should I do if the worker is stuck in `Unreachable` state?
+## What should I do if the worker is stuck in `Unreachable` state?
 
 Try accessing the URL shown in the error from the server. If the server is running in container, you need to enter the server container to execute the command.
 
@@ -781,14 +781,14 @@ Try accessing the URL shown in the error from the server. If the server is runni
 curl http://10.10.10.1:10150/healthz
 ```
 
-### What should I do if the worker is stuck in `NotReady` state?
+## What should I do if the worker is stuck in `NotReady` state?
 
 Check the GPUStack logs on the corresponding worker **https://github.com/gpustack/gpustack/wiki/FAQ#how-can-i-view-the-gpustack-logs**. If there are no abnormalities in the logs, verify that the time zones and system clocks are consistent across all nodes.
 
 
-### Detect GPUs
+## Detect GPUs
 
-#### Why did it fail to detect the Ascend NPU?
+### Why did it fail to detect the Ascend NPU?
 
 **Script Installation**
 
@@ -896,7 +896,7 @@ When deploying GGUF models from Local Path, the path must point to the absolute 
 
 When deploying Safetensors models from Local Path, the path must point to the absolute path of the model directory which contain `*.safetensors`, `config.json`, and other files. If using container installation, the model files must be mounted into the container, and the path should point to the container’s path, not the host’s path.
 
-#### What should I do if the model is stuck in `Pending` state?
+### What should I do if the model is stuck in `Pending` state?
 
 `Pending` means that there are currently no workers meeting the model’s requirements, move the mouse over the `Pending` status to view the reason.
 
@@ -953,31 +953,17 @@ You can adjust it to a smaller context as needed, for example, `--max-model-len=
 The `--enforce-eager` parameter also helps reduce GPU memory usage. However, this parameter in vLLM forces the model to execute in eager execution mode, meaning that operations are executed immediately as they are called, rather than being deferred for optimization in graph-based execution (like in lazy execution). This can make the execution slower but easier to debug. However, it can also reduce performance due to the lack of optimizations provided by graph execution.
 
 
-#### What should I do if the model is stuck in `Scheduled` state?
+### What should I do if the model is stuck in `Scheduled` state?
 
 Try [restarting the worker service](https://github.com/gpustack/gpustack/wiki/FAQ#how-can-i-manage-the-gpustack-service) where the model is scheduled. If the issue persists, check the worker logs [here](https://github.com/gpustack/gpustack/wiki/FAQ#how-can-i-view-the-gpustack-logs) to analyze the cause.
 
 
-#### What should I do if the model is stuck in `Error` state?
+### What should I do if the model is stuck in `Error` state?
 
 Move the mouse over the `Error` status to view the reason.
 
-For different backends:
 
-##### vox-box
-
-###### vox_box is not installed
-
-This error indicates that the audio-related packages were not installed when installing GPUStack.
-
-If you installed GPUStack manually via pip, make sure to use:
-- `pip install gpustack[audio]` or
-- `pip install gpustack[all]`
-
-instead of just `pip install gpustack`.
-
-
-#### How can I resolve the error *.so: cannot open shared object file: No such file or directory?
+### How can I resolve the error *.so: cannot open shared object file: No such file or directory?
 
 If the error occurs during model startup indicating that any `.so` file cannot be opened, for example:
 
@@ -1063,13 +1049,13 @@ Save and restart GPUStack:
 systemctl restart gpustack
 ```
 
-#### Why did I see a `status 503` error in the model startup log?
+### Why did I see a `status 503` error in the model startup log?
 
 This is a normal startup check. If the model has not yet started, the probe will continue to show `status 503` until the startup is complete. We will optimize the description of this probe information in a future version.
 
 If there are other errors besides `status 503`, you should troubleshoot to identify the issue and resolve the error.
 
-#### Why did it fail to load the model when using the local path?
+### Why did it fail to load the model when using the local path?
 
 When deploying a model using Local Path and encountering a `failed to load model` error, you need to check whether the model files exist on the node that the model instance is scheduled to, and if the absolute path is correct.
 
