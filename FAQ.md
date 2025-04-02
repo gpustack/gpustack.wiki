@@ -64,10 +64,6 @@ Related documentation:
 
 **llama-box**：**https://github.com/ggerganov/llama.cpp/tree/master/examples/rpc**
 
-### Function Calling / Tool Calling
-
-Both the vLLM backend and the llama-box backend support Function Calling / Tool Calling, but the model also needs to support it.
-
 ## Installation
 
 ### Which ports do I need to expose?
