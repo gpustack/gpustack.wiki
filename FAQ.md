@@ -10,21 +10,13 @@ Please refer to: **https://docs.gpustack.ai/latest/installation/installation-req
 
 ### NVIDIA GPU Support
 
-GPUStack now supports all Nvidia GPUs with compute capability from 6.0 to 8.9. For more information, refer to Nvidia’s GPU compute capability guide: **https://developer.nvidia.com/cuda-gpus**.
+GPUStack now supports all Nvidia GPUs with compute capability from 6.0 to 9.0. For more information, refer to Nvidia’s GPU compute capability guide: **https://developer.nvidia.com/cuda-gpus**.
 
 ### NVIDIA Driver and CUDA Requirements
 
 The NVIDIA driver must be `550` or higher.
 
 For non-container installations, `CUDA 12.4` or higher is required, for container installations, CUDA is not necessary.
-
-### Apple Metal GPU Support
-
-Supports the entire Mac M1 to M4 series.
-
-### AMD GPU Support
-
-Please refer to: **https://docs.gpustack.ai/latest/tutorials/running-inference-with-amd-gpus/**
 
 ### Ascend NPU Support
 
@@ -37,18 +29,6 @@ When deploying models, choose the llama-box backend (GGUF model), which only sup
 The NPU driver must be `24.1.rc2` or higher.
 
 For non-container installations, `CANN 8.0.RC2.beta1` is required, for container installations, CANN is not necessary.
-
-### Hygon DCU Support
-
-Please refer to: **https://docs.gpustack.ai/latest/tutorials/running-inference-with-hygon-dcus/**
-
-### Moore Threads GPU Support
-
-Please refer to: **https://docs.gpustack.ai/latest/tutorials/running-inference-with-moorethreads-gpus/**
-
-### Audio Models Support
-
-Please refer to: **https://github.com/gpustack/vox-box#supported-models**
 
 ### Multi-GPU Scheduling, Parallelism and Distributed Inference
 
@@ -330,39 +310,6 @@ Please refer to: **https://docs.gpustack.ai/latest/cli-reference/start/**
 
 ## Upgrade
 
-### How can I upgrade GPUStack?
-
-Upgrade the server first, then upgrade workers.
-
-**Script Installation**
-
-Re-run the installation command to upgrade GPUStack automatically.
-
-**Docker Installation**
-
-Remove the old version of the GPUStack container and run the new version:
-
-```bash
-docker stop $GPUSTACK_CONTAINER_ID
-docker rm $GPUSTACK_CONTAINER_ID
-# Use the previous running command, replacing with the new image.
-docker run ……
-```
-
-**pip Installation**
-
-```bash
-pip list | grep gpustack
-# Linux x86_64
-pip install -U gpustack[all]
-# Linux arm64
-pip install -U gpustack[audio]
-```
-
-### How can I upgrade Workers in Bulk?
-
-Batch upgrading is not supported yet. After upgrading the server, you need to upgrade each worker individually.
-
 ### How can I upgrade the built-in vLLM?
 
 GPUStack supports multiple versions of inference backends. When deploying a model, you can specify the backend version to use a newly released vLLM version (**https://github.com/vllm-project/vllm/releases**). GPUStack will automatically create a virtual environment using pipx to install it:
@@ -465,6 +412,87 @@ Run PowerShell as administrator:
 Set-Content -Path "$env:APPDATA\gpustack\worker_name" -Value "New-Hostname"
 ```
 
+#### How can I change the registered worker IP?
+
+**Script Installation**
+
+- Linux
+
+```bash
+sudo vim /etc/systemd/system/gpustack.service
+```
+
+Add the `--worker-ip` parameter:
+
+```bash
+ExecStart=/root/.local/bin/gpustack start --worker-ip xx.xx.xx.xx
+```
+
+Save and restart GPUStack:
+
+```bash
+sudo systemctl daemon-reload && sudo systemctl restart gpustack
+```
+
+- macOS
+
+```bash
+sudo launchctl bootout system /Library/LaunchDaemons/ai.gpustack.plist
+sudo vim /Library/LaunchDaemons/ai.gpustack.plist
+```
+
+```bash
+  <array>
+    <string>/Users/gpustack/.local/bin/gpustack</string>
+    <string>start</string>
+    <string>--worker-ip</string>
+    <string>xx.xx.xx.xx</string>
+  </array>
+```
+
+Save and start GPUStack:
+
+```bash
+sudo launchctl bootstrap system /Library/LaunchDaemons/ai.gpustack.plist
+```
+
+- Windows
+
+```powershell
+nssm edit GPUStack
+```
+
+```
+gpustack start --worker-ip xx.xx.xx.xx
+```
+
+Save and restart GPUStack:
+
+```powershell
+Restart-Service -Name "GPUStack"
+```
+
+**Docker Installation**
+
+Add the `--worker-ip` parameter at the end of the `docker run` command, as shown below:
+
+```bash
+docker run -d --name gpustack \
+    --restart=unless-stopped \
+    --gpus all \
+    --network=host \
+    --ipc=host \
+    -v gpustack-data:/var/lib/gpustack \
+    gpustack/gpustack \
+    --worker-ip xx.xx.xx.xx
+```
+
+**pip Installation**
+
+```bash
+gpustack start --worker-ip xx.xx.xx.xx
+```
+
 #### How can I pin the registered worker name?
 
 **Script Installation**
@@ -545,6 +573,7 @@ docker run -d --name gpustack \
 ```bash
 gpustack start --worker-name New-Name
 ```
+
 
 ### View Logs
 
@@ -1091,34 +1120,6 @@ If editing, save the change and then recreate the model instance to take effect.
 
 This is a limitation of vLLM. You can adjust the `--limit-mm-per-prompt` parameter in `Edit Model` → `Advanced` → `Backend Parameters` as needed. For example, `--limit-mm-per-prompt=image=4` means that it supports up to 4 images per inference request, see the details [here](https://docs.vllm.ai/en/latest/serving/openai_compatible_server.html#vllm-serve).
 
-### How can I using the embedding models?
-
-#### How can I set the normalization?
-
-The llama-box backend (GGUF models) applies normalization to the embedding model by default.
-
-The vLLM backend (Safetensors models) enables normalization through the following backend parameters:
-
-```bash
---override-pooler-config={"normalize": true}
-```
-
-### How can I using the image generation models?
-
-#### How can I set the parameters for the image generation model?
-
-Please refer to: **https://docs.gpustack.ai/latest/tutorials/recommended-parameters-for-image-generation-models/**
-
-### API
-
-#### How can I view the API documentation?
-
-Access the API documentation through the GPUStack URL and the `/docs` path, for example: `http://localhost/docs`.
-
-#### How can I use the OpenAI-Compatible API?
-
-Use the OpenAI-compatible API provided by GPUStack through its URL with the `/v1-openai` or `/v1` path, for example: `http://localhost/v1-openai` or `http://localhost/v1`.
-
 ## Integration
 
 ### How can I add models to Dify?
@@ -1148,18 +1149,6 @@ Use the OpenAI-compatible API provided by GPUStack through its URL with the `/v1
 
 <img width="891" alt="faq-ragflow-integration-system-model-settings" src="https://github.com/user-attachments/assets/c73c8e0f-192d-4afd-ab86-431fb0aff7aa" />
 
-
-## Architecture
-
-### How can I learn about the architecture of GPUStack?
-
-Please refer to: **https://docs.gpustack.ai/latest/architecture/**
-
-## Scheduling
-
-### How can I learn about the scheduling process of GPUStack?
-
-Please refer to: **https://docs.gpustack.ai/latest/scheduler/**
 
 ## Managing GPUStack
 
