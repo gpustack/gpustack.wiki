@@ -897,9 +897,7 @@ When deploying GGUF models from Local Path, the path must point to the absolute 
 When deploying Safetensors models from Local Path, the path must point to the absolute path of the model directory which contain `*.safetensors`, `config.json`, and other files. If using container installation, the model files must be mounted into the container, and the path should point to the container’s path, not the host’s path.
 
 
-``` How can I deploy a locally downloaded Ollama model?
-
-Use the following command to find the full path of the model file. Be sure to replace it with the actual name of your Ollama model. The example below uses `deepseek-r1:7b` for deployment via the local path:
+#### How can I deploy a locally downloaded Ollama model?
 
 Use the following command to find the full path of the model file and deploy it via the Local Path. Be sure to replace it with your actual Ollama model name. The example below uses `deepseek-r1:14b-qwen-distill-q4_K_M`:
 
