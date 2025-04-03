@@ -899,7 +899,7 @@ When deploying Safetensors models from Local Path, the path must point to the ab
 
 #### How can I deploy a locally downloaded Ollama model?
 
-Use the following command to find the full path of the model file and deploy it via the Local Path. Be sure to replace it with your actual Ollama model name. The example below uses `deepseek-r1:14b-qwen-distill-q4_K_M`:
+Use the following command to find the full path of the model file and deploy it via the Local Path. The example below uses `deepseek-r1:14b-qwen-distill-q4_K_M`, be sure to replace it with your actual Ollama model name:
 
 ```
 ollama show deepseek-r1:14b-qwen-distill-q4_K_M --modelfile | grep FROM | grep blobs | sed 's/^FROM[[:space:]]*//'
