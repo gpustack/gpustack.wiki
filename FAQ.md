@@ -44,11 +44,13 @@ Related documentation:
 
 **llama-box**：**https://github.com/ggerganov/llama.cpp/tree/master/examples/rpc**
 
+
 ## Installation
 
 ### Which ports do I need to expose?
 
 Please refer to: **https://docs.gpustack.ai/latest/installation/installation-requirements/**
+
 
 ### How can I resolve the error: `0.0.0.0:40xxx: bind: address already in use` when running GPUStack container?
 
@@ -461,7 +463,7 @@ If you need to change it to a custom path, modify the mount configuration when r
 docker run -d --name gpustack \
     --restart=unless-stopped \
     --gpus all \
-    -p 80:80 \
+    --network=host \
     --ipc=host \
     -v /data/gpustack:/var/lib/gpustack  \
     gpustack/gpustack
@@ -573,7 +575,6 @@ ps -ef | grep llama-box
 ```bash
 ps -ef | grep llama-box
 ```
-
 
 
 ## View Logs
@@ -746,6 +747,7 @@ Click the `View Logs` button in the model instance operations:
 
 The model instance logs are stored in the `/var/lib/gpustack/log/serve/` directory of the corresponding worker node or worker container, with the log file named `id.log`, where id is the model instance ID. If the `--data-dir` or `--log-dir` parameter is set, the logs will be stored in the actual path specified by the parameter.
 
+
 ### How can I enable the backend debug mode?
 
 **llama-box backend (GGUF models)**
@@ -825,13 +827,24 @@ Check if any containers on the host have mounted NPU devices:
 if [ $(docker ps | wc -l) -gt 1 ]; then docker ps | grep -v CONT | awk '{print $1}' | xargs docker inspect --format='{{printf "%.5s" .ID}} {{range .HostConfig.Devices}}{{.PathOnHost}} {{end}}' | sort -k2; fi; echo ok
 ```
 
-Only mount NPUs that are not mounted by other containers, and specify them using the `ASCEND_VISIBLE_DEVICES` environment variable:
+Only mount NPUs that are not mounted by other containers, and specify them using the `--device`:
 
 ```bash
 docker run -d --name gpustack \
     --restart=unless-stopped \
-    -e ASCEND_VISIBLE_DEVICES=1,3,5,7 \
-    -p 80:80 \
+    --device /dev/davinci4 \
+    --device /dev/davinci5 \
+    --device /dev/davinci6 \
+    --device /dev/davinci7 \
+    --device /dev/davinci_manager \
+    --device /dev/devmm_svm \
+    --device /dev/hisi_hdc \
+    -v /usr/local/dcmi:/usr/local/dcmi \
+    -v /usr/local/bin/npu-smi:/usr/local/bin/npu-smi \
+    -v /usr/local/Ascend/driver/lib64/:/usr/local/Ascend/driver/lib64/ \
+    -v /usr/local/Ascend/driver/version.info:/usr/local/Ascend/driver/version.info \
+    -v /etc/ascend_install.info:/etc/ascend_install.info \
+    --network=host \
     --ipc=host \
     -v gpustack-data:/var/lib/gpustack \
     gpustack/gpustack:latest-npu
@@ -933,18 +946,19 @@ Therefore, it is important to appropriately set the `--ctx-size` and `--parallel
 
 If you need to align with Ollama’s configuration, you can refer to the following examples:
 
-For base models, such as `Qwen 2.5` or `Llama 3.3`, set the following parameters in `Edit Model` → `Advanced` → `Backend Parameters`:
+Set the following parameters in `Edit Model` → `Advanced` → `Backend Parameters`:
+
+```
+--ctx-size=8192  
+--parallel=4
+
+```
+
+If your GPU memory is insufficient, try launching with a lower configuration:
 
 ```
 --ctx-size=2048  
 --parallel=1
-```
-
-For reasoning models, such as `DeepSeek-R1` or `QwQ`, set the following parameters in `Edit Model` → `Advanced` → `Backend Parameters`:
-
-```
---ctx-size=8192  
---parallel=1  
 ```
 
 - vLLM
@@ -1067,6 +1081,7 @@ This is a normal startup check. If the model has not yet started, the probe will
 
 If there are other errors besides `status 503`, you should troubleshoot to identify the issue and resolve the error.
 
+
 ### Why did it fail to load the model when using the local path?
 
 When deploying a model using Local Path and encountering a `failed to load model` error, you need to check whether the model files exist on the node that the model instance is scheduled to, and if the absolute path is correct.
@@ -1076,6 +1091,7 @@ For GGUF models, you need to specify the absolute path to the `.gguf` file. For 
 If using Docker installation, the model files must be mounted into the container. Make sure the path you provide is the one inside the container, not the host path.
 
 <img width="588" alt="faq-deploy-from-local-path" src="https://github.com/user-attachments/assets/1bc2f695-59aa-4cbd-abdf-73e77a296f6e" />
+
 
 ### Why doesn’t deleting a model free up disk space?
 
@@ -1095,6 +1111,7 @@ This process is the RPC server used for llama-box’s distributed inference. If 
 
 **vLLM**：**https://docs.vllm.ai/en/stable/serving/openai_compatible_server.html#vllm-serve**
 
+
 #### How can I set the model’s context length?
 
 **llama-box backend (GGUF models)**
@@ -1112,8 +1129,8 @@ GPUStack sets the default context length for models to 8K. You can customize the
 
 <img width="559" alt="faq-model-context-length-vllm" src="https://github.com/user-attachments/assets/6e204d76-b43c-403c-ba1e-1073f12cef36" />
 
-
 If editing, save the change and then recreate the model instance to take effect.
+
 
 ## Using Models
 
@@ -1122,6 +1139,7 @@ If editing, save the change and then recreate the model instance to take effect.
 #### How can I resolve the error At most 1 image(s) may be provided in one request?
 
 This is a limitation of vLLM. You can adjust the `--limit-mm-per-prompt` parameter in `Edit Model` → `Advanced` → `Backend Parameters` as needed. For example, `--limit-mm-per-prompt=image=4` means that it supports up to 4 images per inference request, see the details [here](https://docs.vllm.ai/en/latest/serving/openai_compatible_server.html#vllm-serve).
+
 
 ## Integration
 
@@ -1230,6 +1248,7 @@ Restart GPUStack container:
 docker restart $GPUSTACK_CONTAINER_ID
 ```
 
+
 ### How do I use GPUStack behind a proxy?
 
 **Script Installation**
@@ -1246,7 +1265,7 @@ vim /etc/default/gpustack
 http_proxy="http://username:password@proxy-server:port"
 https_proxy="http://username:password@proxy-server:port"
 all_proxy="socks5://username:password@proxy-server:port"
-no_proxy="localhost,127.0.0.1,192.168.0.0/16,10.0.0.0/8"
+no_proxy="localhost,127.0.0.1,192.168.0.0/16,172.16.0.0/16,10.0.0.0/8"
 ```
 
 Save and restart GPUStack:
@@ -1263,6 +1282,6 @@ Pass environment variables when running GPUStack:
 docker run -e http_proxy="http://username:password@proxy-server:port" \
            -e https_proxy="http://username:password@proxy-server:port" \
            -e all_proxy="socks5://username:password@proxy-server:port" \
-           -e no_proxy="localhost,127.0.0.1,192.168.0.0/16,10.0.0.0/8" \
+           -e no_proxy="localhost,127.0.0.1,192.168.0.0/24,172.16.0.0/16,10.0.0.0/8" \
            ……
 ```
